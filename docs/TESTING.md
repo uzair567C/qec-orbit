@@ -12,6 +12,8 @@ The Windows development checks used isolated browser profiles. The production pa
 | Firefox 162 desktop | Temporary XPI installation, simulated three-category run initiated by a test harness, save dialogs and mixed-case route changes |
 | Narrow layout | Chrome at 355 pixels wide with Urdu text. This is a layout check, not a mobile-device test. |
 
+The v1.0.1 toolbar was also opened directly in desktop Chrome. Local batch tests check the on-page category counter separately from the saved form count.
+
 ## Manual regression checklist
 
 1. Use an authorized test system or local fixture. Include one course and two questions per category. Use radio values A through D and a save response containing “saved successfully”.

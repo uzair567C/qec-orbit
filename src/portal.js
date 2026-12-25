@@ -18,6 +18,57 @@
     cancelled = false;
   const update = (op, extra) => send(op, { job: job?.id, ...extra });
   const marker = "orbit:awaiting";
+  let badge;
+  function progress(batch, phase = "running") {
+    if (!batch || !document.body) return;
+    const ur = batch.lang === "ur";
+    const done = phase === "complete" ? Orbit.pages.length : batch.step;
+    const phases = {
+      running: ur ? "مکمل زمرے" : "categories checked",
+      paused: ur ? "عارضی وقفہ" : "paused",
+      stopped: ur ? "عمل رک گیا" : "stopped",
+      complete: ur ? "جانچ مکمل" : "categories checked",
+    };
+    if (!badge) {
+      badge = document.createElement("div");
+      badge.id = "orbit-progress";
+      badge.role = "status";
+      Object.assign(badge.style, {
+        position: "fixed",
+        bottom: "14px",
+        right: "14px",
+        zIndex: "2147483647",
+        background: "#111e31",
+        color: "#e7effc",
+        padding: "11px 15px",
+        font: "13px/1.55 system-ui, sans-serif",
+        borderRadius: "13px",
+        boxShadow: "0 5px 25px #0003",
+        border: "1px solid #344963",
+        maxWidth: "85vw",
+        pointerEvents: "none",
+      });
+      document.body.append(badge);
+    }
+    const title = document.createElement("strong");
+    title.textContent = "QEC Orbit · " + done + "/" + Orbit.pages.length;
+    title.style.color = "#8ce3d1";
+    title.dir = "ltr";
+    const detail = document.createElement("div");
+    detail.dir = ur ? "rtl" : "ltr";
+    detail.textContent =
+      phases[phase] + " · " + batch.seen.length + (ur ? " محفوظ" : " saved");
+    badge.replaceChildren(title, detail);
+    if (phase === "complete" || phase === "stopped") {
+      const finished = badge;
+      setTimeout(() => finished.remove(), 5000);
+    }
+  }
+  chrome.runtime.onMessage.addListener((msg) => {
+    if (msg.op !== "progress" || !job || msg.id !== job.id) return;
+    if (msg.phase === "stopped") cancelled = true;
+    progress(job, msg.phase);
+  });
   function note(message) {
     const box = document.createElement("div");
     box.role = "status";
@@ -205,7 +256,7 @@
   async function stop(reason) {
     cancelled = true;
     sessionStorage.removeItem(marker);
-    if (job) await update("halt", { reason });
+    if (job && (await update("halt", { reason }))) progress(job, "stopped");
   }
   async function active() {
     while (!cancelled) {
@@ -233,6 +284,7 @@
     job = await send("status");
     if (!job || acknowledged || cancelled) return;
     if (job.step !== page) return stop("layout");
+    progress(job, job.hold ? "paused" : "running");
     if (job.pending) {
       await wait(1200);
       if (!acknowledged) await stop("unconfirmed");
@@ -242,8 +294,10 @@
     if (!(await active())) return;
     let f = scan();
     if (f.error === "empty") {
-      if ((await update("next")) && page < 2)
-        location.assign(new URL(Orbit.pages[page + 1], location.href));
+      if (await update("next")) {
+        if (page + 1 === Orbit.pages.length) progress(job, "complete");
+        else location.assign(new URL(Orbit.pages[page + 1], location.href));
+      }
       return;
     }
     if (f.error === "choose" && !f.selected) {

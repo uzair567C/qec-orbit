@@ -1,11 +1,11 @@
-# QEC Orbit · v1.0.0 preview
+# QEC Orbit · v1.0.1 preview
 
 **Review Air University course evaluations before sending them.** QEC Orbit is an independent browser extension by [M.UZAIR](https://github.com/uzair567c). It keeps answer profiles on your device and supports English and Urdu.
 
 > [!WARNING]
 > This is a **vibe-coded, AI-assisted preview**. It may contain bugs, and the live university portal has not been verified. Start with **Fill for review** and check your answers. **Submit all** sends real evaluations that Orbit cannot undo.
 
-[Download v1.0.0](https://github.com/uzair567C/qec-orbit/releases/tag/v1.0.0) · [Creator](AUTHORS.md) · [Installation](#installation) · [Usage](#using-orbit) · [Privacy](PRIVACY.md) · [Testing](docs/TESTING.md) · [MIT license](LICENSE)
+[Download v1.0.1](https://github.com/uzair567C/qec-orbit/releases/tag/v1.0.1) · [Creator](AUTHORS.md) · [Installation](#installation) · [Usage](#using-orbit) · [Privacy](PRIVACY.md) · [Testing](docs/TESTING.md) · [MIT license](LICENSE)
 
 <p>
   <img src="docs/answers.png" alt="Default answer, comment and review controls in Lagoon" width="355">
@@ -14,7 +14,7 @@
 
 ## Installation
 
-**Version 1.0.0 is a preview for personal testing.** Tests use simulated forms. Compatibility with the authenticated university portal has not been confirmed. Orbit is independent of Air University and has no university endorsement.
+**Version 1.0.1 is a preview for personal testing.** Tests use simulated forms. Compatibility with the authenticated university portal has not been confirmed. Orbit is independent of Air University and has no university endorsement.
 
 Download a package from [Releases](https://github.com/uzair567c/qec-orbit/releases) or build from the source below. Disable any older QEC autofill extension before you start. Use one copy at a time.
 
@@ -32,7 +32,7 @@ Minimum browser versions are manifest targets. The responsive interface supports
 2. Set an answer and write your own comment. Preset comments start off. When you turn them on, the displayed sentence fills blank comment fields that have no matching custom note.
 3. Add exceptions by course, teacher or question text. Matches are case-insensitive substrings. An optional question number starts at 1. Later matches win for ratings. Comments apply to the entire form. Conflicting custom comments stop the fill.
 4. Choose **Fill for review**. Orbit can replace selected ratings. It preserves existing nonempty comments and leaves submission to you. Check that every answer reflects your experience.
-5. **Submit all** is optional. After confirmation it starts at the first category and attempts all three, including categories other than the current one. Only use it where permitted. Keep the tab open. Pause or stop from the popup. Already sent forms cannot be recalled.
+5. **Submit all** is optional. After confirmation it starts at the first category and attempts all three, including categories other than the current one. Only use it where permitted. Keep the tab open. The portal box shows categories checked (0/3 to 3/3) and confirmed saves separately. A 3/3 result means all categories were scanned. Check the portal for remaining courses. Pause or stop from the popup. Already sent forms cannot be recalled.
 
 If Orbit stops, check the portal before restarting. A missing confirmation does not prove a submission failed. The portal may already have saved it.
 

@@ -10,6 +10,12 @@ const idle = async (reason = "") => {
   await session.set({ reason });
   return true;
 };
+function signal(batch, phase) {
+  // A navigating page may already be gone. The next one reads session state.
+  api.tabs
+    .sendMessage?.(batch.tab, { op: "progress", id: batch.id, phase })
+    .catch(() => {});
+}
 async function dispatch(msg, sender) {
   const panel = fromPanel(sender);
   const { batch } = await session.get("batch");
@@ -50,8 +56,11 @@ async function dispatch(msg, sender) {
   }
   if (panel && msg.op === "pause") {
     batch.hold = !batch.hold;
-  } else if (panel && msg.op === "stop") return idle("stopped");
-  else if (msg.op === "status") return batch;
+    signal(batch, batch.hold ? "paused" : "running");
+  } else if (panel && msg.op === "stop") {
+    signal(batch, "stopped");
+    return idle("stopped");
+  } else if (msg.op === "status") return batch;
   else if (msg.job !== batch.id) return false;
   else if (msg.op === "halt") return idle(msg.reason);
   else if (Orbit.route(sender.url) !== batch.step) return false;

@@ -1,6 +1,6 @@
 # QEC Orbit privacy policy
 
-Version 1.0.0 · Maintainer [M.UZAIR](https://github.com/uzair567c)
+Version 1.0.1 · Maintainer [M.UZAIR](https://github.com/uzair567c)
 
 ## What the extension reads
 
