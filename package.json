@@ -1,0 +1,19 @@
+{
+  "name": "qec-orbit",
+  "version": "1.0.0",
+  "private": true,
+  "author": "M.UZAIR",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.cjs"
+  },
+  "engines": {
+    "node": ">=22.15"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uzair567C/qec-orbit.git"
+  },
+  "homepage": "https://github.com/uzair567C/qec-orbit"
+}

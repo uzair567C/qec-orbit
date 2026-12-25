@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- QEC Orbit by M.UZAIR · github.com/uzair567C · MIT -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QEC Orbit · M.UZAIR</title>
+    <link rel="stylesheet" href="panel.css" />
+    <script defer src="model.js"></script>
+    <script defer src="language.js"></script>
+    <script defer src="panel.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <small data-t="sub"></small>
+        <h1>QEC <em>Orbit</em></h1>
+      </div>
+      <button id="lang" aria-label="English / اردو">اردو</button>
+    </header>
+    <nav>
+      <button data-t="home"></button><button data-t="manage"></button
+      ><button data-t="history"></button><button data-t="prefs"></button>
+    </nav>
+    <main>
+      <section id="home">
+        <div class="row">
+          <label for="profile" data-t="current"></label
+          ><select id="profile"></select>
+        </div>
+        <fieldset>
+          <legend data-t="rating"></legend>
+          <div class="grid ratings" id="ratings"></div>
+        </fieldset>
+        <label for="note"
+          ><span data-t="comment"></span> <small data-t="optional"></small
+        ></label>
+        <textarea
+          maxlength="1000"
+          id="note"
+          rows="2"
+          data-ph="placeholder"
+        ></textarea>
+        <label class="switch"
+          ><input type="checkbox" id="preset" /><span data-t="preset"></span
+        ></label>
+        <p id="example" data-t="tip" hidden></p>
+        <div class="row divider">
+          <strong
+            ><span data-t="rules"></span> <small id="total"></small></strong
+          ><button class="link" id="add" data-t="add"></button>
+        </div>
+        <form hidden id="editor">
+          <div class="grid">
+            <label
+              ><span data-t="rules"></span
+              ><select id="kind">
+                <option value="course" data-t="course"></option>
+                <option value="teacher" data-t="teacher"></option>
+                <option value="question" data-t="question"></option></select
+            ></label>
+            <label
+              ><span data-t="key"></span
+              ><input id="match" required maxlength="100"
+            /></label>
+            <label
+              ><span data-t="number"></span
+              ><input type="number" min="1" max="200" id="number" data-ph="any"
+            /></label>
+            <label
+              ><span data-t="answer"></span
+              ><select id="override"></select
+            ></label>
+          </div>
+          <label
+            ><span data-t="comment"></span
+            ><input id="remark" maxlength="500" data-ph="optional"
+          /></label>
+          <p data-t="hint"></p>
+          <div class="grid">
+            <button type="button" id="close" data-t="cancel"></button
+            ><button class="solid" data-t="save"></button>
+          </div>
+        </form>
+        <div id="ruleList"></div>
+      </section>
+      <section hidden id="manage">
+        <h2 data-t="manage"></h2>
+        <div id="profiles"></div>
+        <label
+          ><span data-t="name"></span
+          ><input id="name" maxlength="40" data-ph="newName"
+        /></label>
+        <div class="grid">
+          <button id="create" class="solid" data-t="create"></button
+          ><button id="copy" data-t="copy"></button
+          ><button id="rename" data-t="rename"></button
+          ><button id="remove" class="danger" data-t="remove"></button>
+        </div>
+        <h2 class="divider" data-t="transfer"></h2>
+        <p data-t="backup"></p>
+        <div class="grid">
+          <button id="export" data-t="export"></button
+          ><button id="import" data-t="import"></button>
+        </div>
+        <input type="file" hidden id="file" accept=".json,application/json" />
+      </section>
+      <section hidden id="history">
+        <div class="row">
+          <h2 data-t="history"></h2>
+          <button class="link danger" id="clear" data-t="clear"></button>
+        </div>
+        <p data-t="record"></p>
+        <div id="events"></div>
+      </section>
+      <section hidden id="prefs">
+        <h2 data-t="theme"></h2>
+        <div id="colors"></div>
+        <label
+          ><span data-t="language"></span
+          ><select id="language">
+            <option value="en">English</option>
+            <option value="ur">اردو</option>
+          </select></label
+        >
+        <p class="divider" data-t="help"></p>
+        <p data-t="about"></p>
+        <a
+          href="https://github.com/uzair567c"
+          target="_blank"
+          rel="noopener noreferrer"
+          >M.UZAIR ↗</a
+        >
+        · v1.0.0 preview
+        <p data-t="warning"></p>
+      </section>
+    </main>
+    <footer>
+      <div id="status" role="status"></div>
+      <div id="actions">
+        <button id="review" class="solid" data-t="review"></button
+        ><button id="batch" data-t="batch"></button>
+      </div>
+      <div class="grid" id="running" hidden>
+        <button id="pause" data-t="pause"></button
+        ><button id="stop" class="danger" data-t="stop"></button>
+      </div>
+      <button id="grant" data-t="access" hidden></button>
+    </footer>
+    <dialog>
+      <p id="prompt"></p>
+      <div class="grid">
+        <button id="no" data-t="cancel"></button
+        ><button id="yes" class="solid" data-t="check"></button>
+      </div>
+    </dialog>
+  </body>
+</html>
