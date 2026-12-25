@@ -40,9 +40,8 @@ body {
   --glow: #224842;
 }
 body {
-  width: 428px;
-  max-width: 100vw;
-  height: min(596px, 100dvh);
+  width: 480px;
+  height: 500px;
   margin: 0;
   display: flex;
   flex-direction: column;
@@ -64,9 +63,9 @@ header {
   justify-content: space-between;
   align-items: center;
   flex: none;
-  padding: 14px 20px;
+  padding: 6px 20px;
   background:
-    url(sky.svg) right 16px center/216px auto no-repeat,
+    url(sky.svg) right 38px center/171px auto no-repeat,
     radial-gradient(ellipse at 70% 100%, var(--glow), transparent 77%);
 }
 header small {
@@ -79,7 +78,7 @@ header small {
 h1 {
   direction: ltr;
   font:
-    600 32px/1.15 Georgia,
+    600 29px/1.15 Georgia,
     serif;
   letter-spacing: -1.4px;
   margin-top: 3px;
@@ -102,7 +101,7 @@ textarea {
   border: 1px solid var(--line);
   border-radius: 11px;
   min-width: 0;
-  padding: 9px 11px;
+  padding: 7px 11px;
 }
 button,
 select,
@@ -113,6 +112,7 @@ input[type="checkbox"] {
 }
 button {
   font-weight: 600;
+  font-size: 14px;
   transition: background 0.15s;
 }
 button:hover,
@@ -148,7 +148,7 @@ nav button {
   border-radius: 0;
   font-size: 13px;
   color: var(--muted);
-  padding: 9px 7px 11px;
+  padding: 7px 9px 8px;
 }
 nav button[aria-pressed="true"] {
   color: var(--accent);
@@ -159,7 +159,9 @@ main {
   overflow: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--line) transparent;
-  padding: 16px 20px;
+  padding: 9px 20px;
+  min-height: 0;
+  overflow-x: hidden;
 }
 .row,
 article,
@@ -176,7 +178,7 @@ article,
 }
 fieldset {
   min-width: 0;
-  margin: 14px 0;
+  margin: 8px 0;
 }
 label,
 legend,
@@ -212,7 +214,7 @@ label small {
   align-items: center;
   gap: 9px;
   border-radius: 11px;
-  padding: 10px;
+  padding: 7px 11px;
   background: var(--bg);
   border: 1px solid var(--line);
   font-weight: 500;
@@ -245,12 +247,12 @@ label > select {
   width: 100%;
   font-weight: 400;
   font-size: 13px;
-  margin: 6px 0 10px;
+  margin: 5px 0 7px;
 }
 textarea {
   resize: vertical;
   min-height: 50px;
-  height: 54px;
+  height: 52px;
   max-height: 120px;
 }
 ::placeholder {
@@ -289,8 +291,8 @@ textarea {
 .divider,
 article {
   border-top: 1px solid var(--line);
-  margin-top: 14px;
-  padding-top: 12px;
+  margin-top: 7px;
+  padding-top: 6px;
 }
 article {
   overflow-wrap: anywhere;
@@ -348,7 +350,7 @@ a:hover {
   margin-inline-end: 5px;
 }
 footer {
-  padding: 12px 20px 16px;
+  padding: 8px 20px 10px;
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
@@ -372,7 +374,7 @@ footer {
 #actions,
 #running,
 #grant {
-  margin-top: 10px;
+  margin-top: 7px;
 }
 #actions {
   grid-template-columns: 1.4fr 1fr;
@@ -415,7 +417,7 @@ html[lang="ur"] body {
 }
 [dir="rtl"] header {
   background-position:
-    left 15px center,
+    left 38px center,
     center;
 }
 [dir="rtl"]
@@ -429,7 +431,7 @@ html[lang="ur"] body {
   padding-block: 7px;
 }
 [dir="rtl"] main {
-  padding-block: 10px;
+  padding-block: 7px;
 }
 [dir="rtl"] .divider {
   margin-top: 9px;
@@ -440,7 +442,7 @@ html[lang="ur"] body {
   margin-block: 4px;
 }
 [dir="rtl"] footer {
-  padding-block: 10px;
+  padding-block: 7px;
 }
 [dir="rtl"] nav button {
   padding-block: 7px;
@@ -471,7 +473,7 @@ html[lang="ur"] body {
     padding-inline: 5px;
   }
 }
-@media (max-height: 520px) {
+@media (pointer: coarse) and (max-height: 520px) {
   body {
     height: 100dvh;
   }
@@ -482,7 +484,7 @@ html[lang="ur"] body {
     font-size: 23px;
   }
 }
-@media (max-height: 350px) {
+@media (pointer: coarse) and (max-height: 350px) {
   body {
     height: auto;
     display: block;
@@ -506,5 +508,71 @@ html[lang="ur"] body {
 @media (prefers-reduced-motion: reduce) {
   button {
     transition: none;
+  }
+}
+
+/* Toolbar auto-sizing must have a non-viewport-dependent starting width. */
+html {
+  width: 480px;
+}
+header,
+nav,
+footer {
+  flex-shrink: 0;
+}
+#home:has(#editor:not([hidden])) > :not(#editor),
+body:has(#editor:not([hidden])) #actions {
+  display: none;
+}
+#editor {
+  padding-top: 0;
+}
+#editor h2 {
+  margin-bottom: 10px;
+}
+#editor input,
+#editor select {
+  padding-block: 5px;
+}
+#editor .grid {
+  row-gap: 2px;
+}
+#editor p {
+  margin-top: 2px;
+}
+#profiles,
+#colors {
+  margin-block: 9px;
+}
+#manage .grid button {
+  padding-block: 5px;
+}
+#manage p {
+  margin-block: 5px 8px;
+}
+[dir="rtl"] .ratings label {
+  padding-block: 4px;
+}
+[dir="rtl"] header {
+  padding-block: 4px;
+}
+[dir="rtl"] nav button {
+  padding-block: 5px;
+}
+[dir="rtl"] footer {
+  padding-block: 5px;
+}
+[dir="rtl"] #profile {
+  padding-block: 4px;
+}
+[dir="rtl"] .divider {
+  margin-top: 6px;
+  padding-top: 4px;
+}
+@media (min-width: 310px) and (max-width: 479px),
+  (pointer: coarse) and (max-width: 479px) {
+  html,
+  body {
+    width: 100vw;
   }
 }
