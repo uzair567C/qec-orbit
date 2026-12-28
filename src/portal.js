@@ -89,6 +89,21 @@
     document.body?.append(box);
     setTimeout(() => box.remove(), 4500);
   }
+  function optionLabel(input) {
+    const direct = text(input.labels?.[0]) || input.getAttribute("aria-label");
+    if (direct) return direct;
+    // Some table rows put a bare letter or a bold label after each radio.
+    for (
+      let sibling = input.nextSibling;
+      sibling;
+      sibling = sibling.nextSibling
+    ) {
+      if (sibling.nodeType === 8) continue;
+      if (sibling.matches?.("input") || sibling.querySelector?.("input")) break;
+      if (text(sibling)) return text(sibling);
+    }
+    return input.title;
+  }
   function scan() {
     if (document.querySelector("input[type=password]"))
       return { error: "login" };
@@ -122,33 +137,46 @@
       return { ...result, error: options.length ? "choose" : "empty" };
     const byName = new Map();
     for (const el of all("input[type=radio]").filter(visible)) {
-      if (!el.name || el.disabled) return { ...result, error: "layout" };
+      if (!el.name) return { ...result, error: "layout" };
       if (!byName.has(el.name)) byName.set(el.name, []);
       byName.get(el.name).push(el);
     }
     if (!byName.size) return { ...result, error: "choose" };
     const questions = [];
-    for (const group of byName.values()) {
-      const keys = Orbit.mapping(
-        group.map((input) => ({
-          label: text(input.labels?.[0]),
+    for (const inputs of byName.values()) {
+      const ratings = Orbit.ratingGroup(
+        inputs.map((input) => ({
+          label: optionLabel(input),
           value: input.value,
         })),
       );
-      if (!keys) return { ...result, error: "scale" };
+      if (!ratings) return { ...result, error: "scale" };
+      // Only real answers participate in conflict detection and submission checks.
+      const group = ratings.map((r) => inputs[r.index]);
+      const keys = ratings.map((r) => r.key);
+      if (group.some((input) => input.disabled))
+        return { ...result, error: "layout" };
       let row = group[0].closest("tr");
       while (
         row &&
         ![...row.cells].some((c) => !c.querySelector("input") && text(c))
       ) {
-        row = row.parentElement?.closest("tr");
+        const outer = row.parentElement?.closest("tr");
+        if (!outer || row.previousElementSibling) break;
+        row = outer;
       }
+      const prior = row?.previousElementSibling;
+      const previousQuestion =
+        prior && !prior.querySelector("input,select,textarea")
+          ? text(prior)
+          : "";
       const prompt =
         text(group[0].closest("fieldset")?.querySelector("legend")) ||
         [...(row?.cells || [])]
           .filter((cell) => !cell.querySelector("input"))
           .map(text)
-          .join(" ");
+          .join(" ") ||
+        previousQuestion;
       questions.push({ group, keys, prompt });
     }
     const teacher =

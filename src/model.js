@@ -98,18 +98,32 @@ globalThis.Orbit = (() => {
       note: hits.filter((r) => r.note).at(-1)?.note || profile.note,
     };
   }
-  function mapping(options) {
+  // Keep the original indexes. QEC can preselect a non-answer labeled Select.
+  function ratingGroup(options) {
+    if (![4, 5].includes(options.length)) return null;
     const labels = ["strongly agree", "agree", "disagree", "strongly disagree"];
-    if (options.length !== 4) return null;
-    const keys = options.map((o) => {
-      const label = o.label
-        .toLowerCase()
+    const ratings = [];
+    for (const [index, option] of options.entries()) {
+      const label = String(option.label || "")
         .trim()
-        .replace(/^[a-d][.) -]+/, "");
-      const index = labels.indexOf(label);
-      return index < 0 ? o.value.toUpperCase().trim() : choices[index];
-    });
-    return choices.every((k) => keys.includes(k)) ? keys : null;
+        .toLowerCase()
+        .replace(/\s+/g, " ");
+      const value = String(option.value ?? "")
+        .trim()
+        .toUpperCase();
+      if (/^(?:-+\s*)?select(?:\s*-+)?$/i.test(label || value)) continue;
+      const words = label.replace(/^[a-d][.) -]+/, "");
+      const key =
+        choices[labels.indexOf(words)] ||
+        (/^[a-d]$/i.test(label) ? label.toUpperCase() : value);
+      if (!choices.includes(key) || ratings.some((r) => r.key === key))
+        return null;
+      ratings.push({ index, key });
+    }
+    return ratings.length === 4 ? ratings : null;
+  }
+  function mapping(options) {
+    return ratingGroup(options)?.map((r) => r.key) ?? null;
   }
   return {
     pages,
@@ -121,6 +135,7 @@ globalThis.Orbit = (() => {
     validate,
     decide,
     mapping,
+    ratingGroup,
   };
 })();
 if (typeof module === "object") module.exports = globalThis.Orbit;

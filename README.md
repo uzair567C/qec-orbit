@@ -1,11 +1,11 @@
-# QEC Orbit · v1.0.1 preview
+# QEC Orbit · v1.0.2 preview
 
 **Review Air University course evaluations before sending them.** QEC Orbit is an independent browser extension by [M.UZAIR](https://github.com/uzair567c). It keeps answer profiles on your device and supports English and Urdu.
 
 > [!WARNING]
 > This is a **vibe-coded, AI-assisted preview**. It may contain bugs, and the live university portal has not been verified. Start with **Fill for review** and check your answers. **Submit all** sends real evaluations that Orbit cannot undo.
 
-[Download v1.0.1](https://github.com/uzair567C/qec-orbit/releases/tag/v1.0.1) · [Creator](AUTHORS.md) · [Installation](#installation) · [Usage](#using-orbit) · [Privacy](PRIVACY.md) · [Testing](docs/TESTING.md) · [MIT license](LICENSE)
+[Download v1.0.2](https://github.com/uzair567C/qec-orbit/releases/tag/v1.0.2) · [Creator](AUTHORS.md) · [Installation](#installation) · [Usage](#using-orbit) · [Privacy](PRIVACY.md) · [Testing](docs/TESTING.md) · [MIT license](LICENSE)
 
 <p>
   <img src="docs/answers.png" alt="Default answer, comment and review controls in Lagoon" width="355">
@@ -14,7 +14,7 @@
 
 ## Installation
 
-**Version 1.0.1 is a preview for personal testing.** Tests use simulated forms. Compatibility with the authenticated university portal has not been confirmed. Orbit is independent of Air University and has no university endorsement.
+**Version 1.0.2 is a preview for personal testing.** Tests use simulated forms. Compatibility with the authenticated university portal has not been confirmed. Orbit is independent of Air University and has no university endorsement.
 
 Download a package from [Releases](https://github.com/uzair567c/qec-orbit/releases) or build from the source below. Disable any older QEC autofill extension before you start. Use one copy at a time.
 
@@ -71,6 +71,6 @@ The build creates unpacked directories under `dist/chrome` and `dist/firefox`, t
 
 ## Scope and limitations
 
-Supported paths are `/QEC/p1.aspx`, `/QEC/p10.aspx` and `/QEC/p10a_learning_online_form.aspx` on `https://portals.au.edu.pk`. Orbit expects one identifiable subject selector, four-choice question groups with A–D values or English agreement labels, and a recognizable save button for batch mode. A changed layout, different wording or a missing save alert can halt automation. The checks cannot verify the meaning of every question or guarantee that all pending courses were found.
+Supported paths are `/QEC/p1.aspx`, `/QEC/p10.aspx` and `/QEC/p10a_learning_online_form.aspx` on `https://portals.au.edu.pk`. Orbit expects one identifiable subject selector, four-choice question groups with A–D values, letter labels or English agreement labels, optionally preceded by a Select placeholder, and a recognizable save button for batch mode. A changed layout, different wording or a missing save alert can halt automation. The checks cannot verify the meaning of every question or guarantee that all pending courses were found.
 
 See [privacy](PRIVACY.md), [security reporting](SECURITY.md) and the [release notes](CHANGELOG.md). Code and original artwork are distributed under the [MIT License](LICENSE).

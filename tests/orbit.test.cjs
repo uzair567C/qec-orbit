@@ -208,3 +208,43 @@ test("browser packages have scoped permissions and the same main scripts", () =>
       assert(fs.existsSync(dir + file));
   }
 });
+
+test("Select is not a fifth rating, even with numeric radio values", () => {
+  const rows = ["Select", "A", "B", "C", "D"].map((label, i) => ({
+    label,
+    value: String(i),
+  }));
+  assert.deepEqual(
+    model.ratingGroup(rows),
+    ["A", "B", "C", "D"].map((key, i) => ({ index: i + 1, key })),
+  );
+  assert.deepEqual(model.mapping(rows.slice(1)), model.choices);
+  assert.deepEqual(model.mapping(rows.reverse()), ["D", "C", "B", "A"]);
+});
+test("checked placeholder does not conflict with a batch, but a real answer does", () => {
+  const rows = ["Select", "A", "B", "C", "D"].map((value, i) => ({
+    label: "",
+    value,
+    checked: i === 0,
+  }));
+  const answers = model.ratingGroup(rows).map((r) => rows[r.index]);
+  assert.equal(
+    answers.some((r) => r.checked),
+    false,
+  );
+  rows[3].checked = true;
+  assert.equal(
+    answers.some((r) => r.checked && r !== answers[0]),
+    true,
+  );
+});
+test("ambiguous extra choices and duplicated ratings are rejected", () => {
+  const rows = ["A", "B", "C", "D"].map((value) => ({ label: "", value }));
+  for (const label of ["Neutral", "N/A", "E", "", "Select a rating"])
+    assert.equal(model.ratingGroup([{ label, value: "0" }, ...rows]), null);
+  assert.equal(
+    model.ratingGroup([{ label: "Select" }, ...rows.slice(1)]),
+    null,
+  );
+  assert.equal(model.ratingGroup([rows[0], ...rows.slice(0, 3)]), null);
+});

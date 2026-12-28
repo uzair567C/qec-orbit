@@ -16,10 +16,10 @@ The v1.0.1 toolbar was also opened directly in desktop Chrome. Local batch tests
 
 ## Manual regression checklist
 
-1. Use an authorized test system or local fixture. Include one course and two questions per category. Use radio values A through D and a save response containing “saved successfully”.
+1. Use an authorized test system or local fixture. Include one course and two questions per category. Include a checked Select placeholder and labels A through D with numeric values. Also test four radios without a placeholder and a save response containing “saved successfully”.
 2. Select B, add a rule for question 2 of the course with answer D and a custom comment. Check that review fills B and D, preserves an existing comment and performs no POST.
 3. Cancel batch confirmation. Check that no POST was sent. Confirm in a fresh fixture, pause, resume and check for one submission in each category.
-4. Simulate a failed save, a five-choice group, a second save button and an unexpected redirect. Verify that none are treated as success.
+4. Simulate a failed save, a genuine five-answer group without a placeholder, a second save button and an unexpected redirect. Verify that none are treated as success.
 5. Export settings, change a profile, import and confirm restoration. Try malformed input and verify that the current profiles stay intact.
 6. Check keyboard access, Urdu layout and the three themes. Inspect history for category and time only.
 
